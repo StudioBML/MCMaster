@@ -1,0 +1,56 @@
+name: Build Windows x64 portable package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Bone-Meal-MC-Master-v*-Source.zip'
+      - '.github/workflows/windows-portable.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHON_VERSION: '3.12.10'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Unpack source and test
+        run: |
+          unzip -q Bone-Meal-MC-Master-v1.0.0-Source.zip -d source
+          mkdir -p source/resources
+          cd source
+          python -m pip install -r requirements.txt
+          python -m unittest discover -v
+      - name: Download Windows runtime and wheels
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y msitools
+          mkdir -p inputs/tcltk inputs/wheels
+          base="https://www.python.org/ftp/python/$PYTHON_VERSION"
+          curl --fail --retry 3 --silent --show-error "$base/python-$PYTHON_VERSION-embed-amd64.zip" -o "inputs/python-$PYTHON_VERSION-embed-amd64.zip"
+          curl --fail --retry 3 --silent --show-error "$base/amd64/tcltk.msi" -o inputs/tcltk.msi
+          msiextract -C inputs/tcltk inputs/tcltk.msi
+          python -m pip download --platform win_amd64 --python-version 3.12 --implementation cp --abi cp312 --only-binary=:all: --dest inputs/wheels pillow==11.3.0 numpy==2.2.6 scipy==1.15.3 tkinterdnd2==0.4.3
+      - name: Compile launcher and assemble portable package
+        run: |
+          python source/packaging/build_portable.py --inputs inputs --output dist --go "$(command -v go)"
+          cd dist
+          zip -qr Bone-Meal-MC-Master-v1.0.0-Windows-x64.zip Bone-Meal-MC-Master-v1.0.0-Windows-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bone-Meal-MC-Master-v1.0.0-Windows-x64
+          path: dist/Bone-Meal-MC-Master-v1.0.0-Windows-x64.zip
+          compression-level: 0
+          if-no-files-found: error
