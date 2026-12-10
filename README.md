@@ -1,0 +1,17 @@
+# Bone Meal MC Master (BMM)
+
+Bone Meal MC Master is a lightweight, local Minecraft building blueprint preparation tool by StudioBML. It helps builders turn reference drawings into block-aligned outlines for Minecraft construction.
+
+## Download
+
+- [Bone Meal MC Master v1.0.0 — Windows x64](Bone-Meal-MC-Master-v1.0.0-Windows-x64.zip)
+
+## Quick start
+
+1. Download the ZIP archive.
+2. Extract the entire archive to a local folder.
+3. Open `BoneMealMCMaster.exe` from the extracted folder. Keep the bundled WebView2 files together with the executable.
+
+This repository contains the Windows distribution of BMM v1.0.0.
+
+Developed by **StudioBML** (骨粉工作室).
