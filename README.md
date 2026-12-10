@@ -15,3 +15,11 @@ Bone Meal MC Master is a lightweight, local Minecraft building blueprint prepara
 This repository contains the Windows distribution of BMM v1.0.0.
 
 Developed by **StudioBML** (骨粉工作室).
+
+## Python edition v1.0.0
+
+- [Python source, tests, and build scripts](./Bone-Meal-MC-Master-v1.0.0-Source.zip)
+- [Windows x64 portable builds](https://github.com/StudioBML/MCMaster/actions/workflows/windows-portable.yml)
+- [Changelog](./CHANGELOG.md)
+
+Open a successful build and download the Windows x64 artifact. Unpack the artifact and its portable ZIP, then start BoneMealMCMaster.exe from the extracted folder. The Python edition includes its own runtime.
