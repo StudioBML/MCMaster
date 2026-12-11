@@ -28,7 +28,7 @@ jobs:
           cache: false
       - name: Unpack source and test
         run: |
-          unzip -q Bone-Meal-MC-Master-v1.0.0-Source.zip -d source
+          unzip -q Bone-Meal-MC-Master-v1.1.0-Source.zip -d source
           mkdir -p source/resources
           cd source
           python -m pip install -r requirements.txt
@@ -36,7 +36,7 @@ jobs:
       - name: Download Windows runtime and wheels
         run: |
           sudo apt-get update
-          sudo apt-get install -y msitools
+          sudo apt-get install -y msitools gcc-mingw-w64-x86-64
           mkdir -p inputs/tcltk inputs/wheels
           base="https://www.python.org/ftp/python/$PYTHON_VERSION"
           curl --fail --retry 3 --silent --show-error "$base/python-$PYTHON_VERSION-embed-amd64.zip" -o "inputs/python-$PYTHON_VERSION-embed-amd64.zip"
@@ -47,10 +47,10 @@ jobs:
         run: |
           python source/packaging/build_portable.py --inputs inputs --output dist --go "$(command -v go)"
           cd dist
-          zip -qr Bone-Meal-MC-Master-v1.0.0-Windows-x64.zip Bone-Meal-MC-Master-v1.0.0-Windows-x64
+          zip -9qr Bone-Meal-MC-Master-v1.1.0-Windows-x64.zip Bone-Meal-MC-Master-v1.1.0-Windows-x64
       - uses: actions/upload-artifact@v4
         with:
-          name: Bone-Meal-MC-Master-v1.0.0-Windows-x64
-          path: dist/Bone-Meal-MC-Master-v1.0.0-Windows-x64.zip
+          name: Bone-Meal-MC-Master-v1.1.0-Windows-x64
+          path: dist/Bone-Meal-MC-Master-v1.1.0-Windows-x64.zip
           compression-level: 0
           if-no-files-found: error
