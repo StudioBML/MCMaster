@@ -1,5 +1,11 @@
 # 更新日志
 
+## v1.1.0
+
+- Windows 启动器内嵌骨粉 Logo 图标和版本信息。
+- 优化画布平移，松开鼠标后复用缓存画面，并缩小重绘时的合成范围。
+- 精简便携包中的运行库文件，保留离线启动、拖放、像素画拟合和现有图片格式支持。
+
 ## v1.0.0 · Python 桌面版
 
 - 将网页版移植为 Python 桌面程序，提供 Windows x64 便携包，解压后可运行，无需额外安装 Python。
@@ -10,5 +16,5 @@
 
 ## 获取源码和在线构建
 
-- [下载 v1.0.0 Python 源码](../../raw/main/Bone-Meal-MC-Master-v1.0.0-Source.zip)，包含测试、构建脚本和 Go 启动器源码。
+- [下载 v1.1.0 Python 源码](../../raw/main/Bone-Meal-MC-Master-v1.1.0-Source.zip)，包含测试、构建脚本和 Go 启动器源码。
 - 打开 [GitHub Actions](../../actions)，选择 **Build Windows x64 portable package**。有仓库写入权限的成员可点击 **Run workflow**，运行结束后从 **Artifacts** 下载 Windows x64 便携包。
